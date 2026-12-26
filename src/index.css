@@ -1,0 +1,77 @@
+
+@font-face{font-family:'Instrument Sans Variable';font-style:normal;font-weight:400 700;font-display:swap;src:url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2')}
+
+:root {
+  color-scheme: light;
+  --orenza-deep:#eee3fb;
+  --orenza-page:#f5ebfc;
+  --orenza-canvas:radial-gradient(ellipse at 82% 3%,#fce4f2,transparent 57%),linear-gradient(135deg,#e2d6fd,#f8f0fb 52%,#eddbfc);
+  --orenza-header:#f8f1fdf5;
+  --orenza-surface:#fbf6ff;
+  --orenza-raised:#f3eafb;
+  --orenza-border:#dfcef2;
+  --orenza-control-border:#926ebc;
+  --orenza-ink:#170f4a;
+  --orenza-muted:#51447f;
+  --orenza-sidebar-text:#3c2f70;
+  --orenza-selection:#ecddfa;
+  --orenza-nav-hover:#f0e2fa;
+  --orenza-accent:#6028c5;
+  --orenza-highlight:#4e24a5;
+  --orenza-action:#6938c0;
+  --orenza-action-hover:#5b2ca5;
+  --orenza-action-ink:#fffaff;
+  --orenza-button-gradient:linear-gradient(105deg,#926ef5,#cb62e6 43%,#f98ea2 73%,#ffbd69);
+  --orenza-button-hover:linear-gradient(105deg,#9b78f7,#d171ed 43%,#ffa0ae 73%,#ffc77e);
+  --orenza-focus:#6c2fd0;
+  --orenza-banner:linear-gradient(115deg,#f8f3fe,#eedcfb 70%,#f9dfef);
+  --orenza-backdrop:#26154180;
+  --orenza-danger:#982c5a;
+  --signal:#8049de;
+  --editorial:'Instrument Serif',Georgia,serif;
+  --mono:Consolas,'Courier New',monospace;
+  --gutter:clamp(20px,5.6vw,112px);
+  --radius:16px;
+  --card-shadow:0 10px 22px #8258b51b;
+  --lime:#a52d8b;
+  --glass:linear-gradient(135deg,#fcf8ff,#f5ecfc 76%);
+  --space:clamp(16px,2vw,30px);
+  --shadow:0 16px 60px #47246f38;
+  --quick:160ms;
+  font:100%/1.55 'Instrument Sans Variable','Segoe UI',Arial,sans-serif;
+  background:var(--orenza-canvas);
+  color:var(--orenza-ink);
+}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,summary{cursor:pointer}
+button{color:inherit}
+button:disabled{opacity:.65;cursor:default}
+h1,h2,p{margin:0}
+h1,h2,h3{line-height:1.23}
+img{max-width:100%}
+#root,.orenza{min-height:100svh}
+::placeholder{color:var(--orenza-muted);opacity:1}
+::selection{background:var(--orenza-selection);color:var(--orenza-ink)}
+:focus-visible{outline:3px solid var(--orenza-focus);outline-offset:3px}
+.wordmark{display:block;flex:none;height:auto}
+.studio-button,.auth .primary{display:inline-flex;justify-content:center;align-items:center;gap:24px;min-height:46px;padding:10px 20px;border:1px solid transparent;border-radius:var(--radius);background:var(--orenza-action);color:var(--orenza-action-ink);font-weight:650;transition:background var(--quick),transform var(--quick)}
+.studio-button:hover,.auth .primary:hover{background:var(--orenza-action-hover)}
+.studio-button:active{transform:translateY(1px)}
+.load-state,.recovery{padding:var(--space);color:var(--orenza-muted)}
+.load-state{display:flex;align-items:center;gap:12px}
+.load-state i{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+.skip{position:absolute;left:8px;top:-80px;padding:12px;background:var(--orenza-surface);color:var(--orenza-ink);z-index:10}
+.skip:focus{top:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.lime-button,.violet-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:42px;padding:9px 17px;border-radius:24px;font-weight:650;line-height:1.2;transition:background var(--quick),transform var(--quick)}
+.lime-button,.hero-actions .studio-button,.auth .primary{background:var(--orenza-button-gradient);color:var(--orenza-ink);border:1px solid #aa7ce4;box-shadow:0 4px 20px #b169d630}
+.lime-button:hover,.hero-actions .studio-button:hover,.auth .primary:hover{background:var(--orenza-button-hover)}
+.violet-button{color:var(--orenza-highlight);border:1px solid var(--orenza-control-border);background:var(--orenza-surface);font-size:.9rem}
+.violet-button:hover{background:var(--orenza-nav-hover)}

@@ -1,0 +1,166 @@
+{
+  "python": [
+    {
+      "number": 4,
+      "level": "Basic",
+      "title": "Values and variables",
+      "overview": "A variable gives a value a name. Use integers and floats for numbers, strings for text, and booleans for true or false decisions. Use print() to see a result. Python evaluates the expression on the right of = before assigning its value to the name on the left.",
+      "example": "name = 'Asha'\ncompleted = 2\nremaining = 5 - completed\nprint(f'{name} has {remaining} activities left.')",
+      "exercise": {"prompt": "You have 12 minutes and have studied for 7. Store both numbers in variables and print the remaining time.", "solution": "Assign 12 to total and 7 to used, then call print(total - used). The result is 5."},
+      "quiz": ["What is the result of 5 - 2?", "3", "7", "10"]
+    },
+    {
+      "number": 5,
+      "level": "Basic",
+      "title": "Decisions and loops",
+      "overview": "Use if and else to pick which code runs. The comparison >= is true if the left value is at least the right value. A for loop visits each item in a collection. Indentation places lines inside a loop or a decision.",
+      "example": "for score in [42, 65, 81]:\n    if score >= 50:\n        print(score, 'Pass')\n    else:\n        print(score, 'Keep practising')",
+      "exercise": {"prompt": "Change the example so it prints only scores of at least 70.", "solution": "Use if score >= 70 inside the loop and remove the else branch. Only 81 is printed."},
+      "quiz": ["Which statement visits each item in a list?", "A for loop", "An if statement alone", "A single assignment"]
+    },
+    {
+      "number": 6,
+      "level": "Intermediate",
+      "title": "Functions and collections",
+      "overview": "A function packages steps you can run again with different arguments. Use return to send a result back to the caller. A list stores items in order, while a dictionary looks up values by key. Choose the collection according to how you need to find or process the data.",
+      "example": "def average(scores):\n    return sum(scores) / len(scores) if scores else 0\n\nresults = {'Python': [70, 90], 'Web': [80]}\nprint(average(results['Python']))  # 80.0",
+      "exercise": {"prompt": "Add a Database entry with scores of 60 and 80. Call average for that course.", "solution": "Set results['Database'] = [60, 80], then call average(results['Database']). This returns 70.0."},
+      "quiz": ["What does return do inside a function?", "Sends a result back to the caller", "Prints a result automatically", "Repeats the function from the beginning"]
+    },
+    {
+      "number": 7,
+      "level": "Intermediate",
+      "title": "Files and error handling",
+      "overview": "Open a file in a with block so Python closes it when the block ends. An operation such as int() can raise an exception when the input has the wrong format. Catch the exception you expect and choose how to handle that case.",
+      "example": "with open('scores.txt', encoding='utf-8') as file:\n    for line in file:\n        try:\n            score = int(line.strip())\n        except ValueError:\n            continue\n        print(score)",
+      "exercise": {"prompt": "Create scores.txt with three lines containing 10, hello, and 20. Predict the output before running the example.", "solution": "The program prints 10 and 20 on separate lines. The word hello raises ValueError and continue skips that line."},
+      "quiz": ["Which exception does int('hello') raise?", "ValueError", "FileNotFoundError", "ZeroDivisionError"]
+    },
+    {"number": 1, "level": "Advanced", "overview": "An iterator produces one item at a time. A generator builds an iterator by pausing at yield and resuming when the next item is requested. This lets you process large inputs without building an entire list. Once exhausted, create a fresh generator to iterate again."},
+    {"number": 2, "level": "Advanced", "overview": "A context manager defines what should happen when code enters and leaves a block. Use with when a file, lock, or temporary setting needs reliable cleanup. A context manager created with contextlib.contextmanager can put cleanup after yield inside finally so it runs when the block exits."},
+    {"number": 3, "level": "Advanced", "overview": "An asyncio event loop can move between coroutines while they wait for I/O or timers. A coroutine gives other tasks a chance to run when it awaits an operation that suspends. Use asyncio.gather to run independent waits together and collect their results."}
+  ],
+  "web": [
+    {
+      "number": 4,
+      "level": "Basic",
+      "title": "HTML and page structure",
+      "overview": "HTML describes the structure and meaning of a page. Use a heading for a title, a paragraph for body text, and a list when items belong together. Use an anchor for a link and a button for an action. Semantic elements help people navigate with tools such as screen readers.",
+      "example": "<main>\n  <h1>My study plan</h1>\n  <p>Choose a topic to practise.</p>\n  <ul>\n    <li><a href=\"python.html\">Python basics</a></li>\n  </ul>\n</main>",
+      "exercise": {"prompt": "Add a second linked list item that opens a page named web.html.", "solution": "Add <li><a href=\"web.html\">Web basics</a></li> inside the ul element."},
+      "quiz": ["Which HTML element creates a link to another page?", "a", "p", "ul"]
+    },
+    {
+      "number": 5,
+      "level": "Basic",
+      "title": "CSS styling and the box model",
+      "overview": "CSS selectors choose which elements a rule applies to. A box has content, padding, a border, and an outer margin. Padding creates space inside the border. Margin creates space outside it. A class selector starts with a dot and can style multiple elements.",
+      "example": ".course-card {\n  padding: 16px;\n  border: 1px solid #7a5ab1;\n  margin-block: 12px;\n  background: #f5ebfc;\n}",
+      "exercise": {"prompt": "Increase the space inside a course card without changing the space between cards.", "solution": "Increase padding, for example to 24px, and leave margin-block unchanged."},
+      "quiz": ["Which CSS property adds space inside a border?", "padding", "margin", "color"]
+    },
+    {
+      "number": 6,
+      "level": "Intermediate",
+      "title": "Responsive layouts",
+      "overview": "A responsive layout adapts to the space available. Start with a single column for narrow screens, then add columns when the content has enough room. CSS Grid defines columns and gaps. A media query lets you apply rules at a chosen viewport size.",
+      "example": ".courses { display: grid; gap: 1rem; }\n\n@media (min-width: 42rem) {\n  .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}",
+      "exercise": {"prompt": "Add a third column when the viewport is at least 64rem wide.", "solution": "Add a second media query after the first and set grid-template-columns to repeat(3, minmax(0, 1fr))."},
+      "quiz": ["What does a viewport media query let you do?", "Apply styles based on the available viewport size", "Send a request to a server", "Change the HTML document title"]
+    },
+    {
+      "number": 7,
+      "level": "Intermediate",
+      "title": "Interactive pages with the DOM",
+      "overview": "The Document Object Model represents page elements as objects. querySelector finds the first element matching a CSS selector. addEventListener runs a function when an event occurs. Use textContent when updating plain text so the value is handled as text.",
+      "example": "const button = document.querySelector('#show-progress');\nconst status = document.querySelector('#status');\n\nbutton.addEventListener('click', () => {\n  status.textContent = 'Progress saved.';\n});",
+      "exercise": {"prompt": "Add a button with id show-progress and a paragraph with id status to an HTML page. Then change the message to Ready to practise.", "solution": "Keep the two IDs matched to the selectors. Set status.textContent to 'Ready to practise.' inside the click handler."},
+      "quiz": ["Which property updates an element with plain text?", "textContent", "classList", "style"]
+    },
+    {"number": 1, "level": "Advanced", "overview": "An interface component can appear in narrow and wide parts of the same page. A container query lets it adapt to the size of a containing element. Make the parent a query container, then use @container to apply styles to its descendants at a useful width."},
+    {"number": 2, "level": "Advanced", "overview": "Many events bubble from the element that triggered them to its ancestors. Event delegation uses a parent listener to handle actions for multiple children, including items added later. Read event.target and use closest() to find the relevant control when the user clicks a nested element."},
+    {"number": 3, "level": "Advanced", "overview": "A slow response can arrive after a newer search result. Keep track of the current request and check its identity before rendering. AbortController can stop work for an obsolete fetch. Pair these ideas so the interface consistently displays results for the current query."}
+  ],
+  "database": [
+    {
+      "number": 4,
+      "level": "Basic",
+      "title": "Tables and primary keys",
+      "overview": "A relational table stores rows with named columns. Each row represents one record, such as a course. A primary key uniquely identifies each row. Choose column types for the values you store, and use NOT NULL when a value is required.",
+      "example": "CREATE TABLE courses (\n  id INTEGER PRIMARY KEY,\n  title VARCHAR(100) NOT NULL,\n  duration_hours INTEGER NOT NULL\n);\nINSERT INTO courses (id, title, duration_hours)\nVALUES (1, 'Python Programming', 12);",
+      "exercise": {"prompt": "Add a Web Development course lasting 10 hours with a different key.", "solution": "INSERT INTO courses (id, title, duration_hours) VALUES (2, 'Web Development', 10);"},
+      "quiz": ["What is the purpose of a primary key?", "Identify each row uniquely", "Sort every query automatically", "Store a copy of the entire table"]
+    },
+    {
+      "number": 5,
+      "level": "Basic",
+      "title": "Selecting and filtering rows",
+      "overview": "SELECT chooses the columns you want to display. FROM names the table, WHERE filters the rows, and ORDER BY specifies the result order. Use ASC for ascending order and DESC for descending order.",
+      "example": "SELECT title, duration_hours\nFROM courses\nWHERE duration_hours >= 10\nORDER BY duration_hours DESC;",
+      "exercise": {"prompt": "Return only the course titles for courses shorter than 12 hours, sorted alphabetically.", "solution": "SELECT title FROM courses WHERE duration_hours < 12 ORDER BY title ASC;"},
+      "quiz": ["Which SQL clause filters individual rows?", "WHERE", "ORDER BY", "SELECT"]
+    },
+    {
+      "number": 6,
+      "level": "Intermediate",
+      "title": "Relationships and joins",
+      "overview": "A foreign key refers to a primary key in another table. This lets one course have many enrollment rows. Use an inner JOIN with ON to match the related keys. A LEFT JOIN keeps rows from the left table even when there is no match.",
+      "example": "CREATE TABLE enrollments (\n  course_id INTEGER NOT NULL,\n  learner_id INTEGER NOT NULL,\n  PRIMARY KEY (course_id, learner_id),\n  FOREIGN KEY (course_id) REFERENCES courses(id)\n);\nINSERT INTO enrollments (course_id, learner_id) VALUES (1, 10);\n\nSELECT c.title, e.learner_id\nFROM courses AS c\nJOIN enrollments AS e ON e.course_id = c.id;",
+      "exercise": {"prompt": "Change the example to show courses that have no enrollments as well.", "solution": "Use LEFT JOIN enrollments AS e ON e.course_id = c.id. Courses without a match have NULL in the learner_id column."},
+      "quiz": ["Which join keeps all rows from the left table?", "LEFT JOIN", "INNER JOIN", "A filter with WHERE"]
+    },
+    {
+      "number": 7,
+      "level": "Intermediate",
+      "title": "Aggregates and grouping",
+      "overview": "An aggregate summarizes multiple rows. COUNT(*) counts rows, and AVG() averages non-NULL values. GROUP BY creates a result group for each distinct value. Use HAVING to filter groups by an aggregate result.",
+      "example": "SELECT course_id, COUNT(*) AS total_enrollments\nFROM enrollments\nGROUP BY course_id\nHAVING COUNT(*) >= 2;",
+      "exercise": {"prompt": "Show every course_id found in enrollments with its count, including courses that appear once.", "solution": "Remove the HAVING clause. Keep GROUP BY course_id so the result has a count for each course ID in enrollments."},
+      "quiz": ["Which clause filters groups after counting their rows?", "HAVING", "FROM", "ORDER BY"]
+    },
+    {"number": 1, "level": "Advanced", "overview": "Window functions calculate a result across related rows while keeping the original rows in the output. Use PARTITION BY to group rows for the calculation and ORDER BY to specify their order. RANK gives ties the same rank and skips positions after a tie."},
+    {"number": 2, "level": "Advanced", "overview": "An index helps a database find matching rows. A composite index contains multiple columns, so column order matters. Start with the query patterns you need to support and inspect EXPLAIN output to see how the database plans to execute those queries."},
+    {"number": 3, "level": "Advanced", "overview": "A transaction groups operations that succeed together or roll back together. If two people update shared state, a check performed separately from the update can become stale. Use an atomic update with a WHERE condition and check how many rows it changed before committing related work."}
+  ],
+  "javascript": [
+    {
+      "number": 4,
+      "level": "Basic",
+      "title": "Variables and expressions",
+      "overview": "Use const when a variable name will keep referring to the same value and let when you will reassign it. JavaScript has numbers, strings, and booleans. A template literal uses backticks and inserts expressions written inside ${...}.",
+      "example": "const course = 'JavaScript';\nlet completed = 2;\ncompleted += 1;\nconsole.log(`Finished ${completed} ${course} activities.`);",
+      "exercise": {"prompt": "Change the starting count to 4 and add 2. Predict what the console displays.", "solution": "Start with let completed = 4 and use completed += 2. The console displays Finished 6 JavaScript activities."},
+      "quiz": ["Which declaration allows you to reassign a variable?", "let", "const", "return"]
+    },
+    {
+      "number": 5,
+      "level": "Basic",
+      "title": "Conditions and loops",
+      "overview": "An if statement runs a block when its condition is true. Strict equality, ===, compares values without converting their types. A for...of loop visits the values in an array. Use these together to decide how to handle each item.",
+      "example": "for (const status of ['new', 'done', 'done']) {\n  if (status === 'done') {\n    console.log('Completed');\n  }\n}",
+      "exercise": {"prompt": "Add another done item and predict how many times Completed appears.", "solution": "Add 'done' to the array. The loop now finds three matching values and prints Completed three times."},
+      "quiz": ["Which operator compares values without converting their types?", "===", "=", "+="]
+    },
+    {
+      "number": 6,
+      "level": "Intermediate",
+      "title": "Functions and arrays",
+      "overview": "Functions accept inputs and can return a new value. Array methods such as filter and map take a function that is called for each item. filter keeps the items whose check is true. map creates one new value for every input item.",
+      "example": "const scores = [40, 65, 90];\nconst passing = scores.filter(score => score >= 50);\nconst labels = passing.map(score => `Score: ${score}`);\nconsole.log(labels);",
+      "exercise": {"prompt": "Keep only scores of at least 80, then label each score with the text High score.", "solution": "Set the filter condition to score >= 80 and the map expression to a template literal that prints High score: 90 for the remaining item."},
+      "quiz": ["Which array method selects only the items that pass a test?", "filter", "map", "push"]
+    },
+    {
+      "number": 7,
+      "level": "Intermediate",
+      "title": "Objects and promises",
+      "overview": "An object groups related values under named properties. A promise represents a value that may be available later. In an async function, await pauses that function while the promise settles. A try...catch block can handle a rejection while keeping the rest of the interface usable.",
+      "example": "async function showCourse() {\n  const course = await Promise.resolve({ title: 'JavaScript', modules: 7 });\n  console.log(course.title);\n}\n\nshowCourse();",
+      "exercise": {"prompt": "Update the example to display the course name and module count together.", "solution": "Read course.title and course.modules after await. A template literal can display JavaScript has 7 modules."},
+      "quiz": ["What does await do in an async function?", "Lets the function wait for a promise to settle", "Blocks the whole browser until a promise settles", "Turns an object into an array"]
+    },
+    {"number": 1, "level": "Advanced", "overview": "A closure gives a function access to the variable bindings in the scope where it was created. That access persists even after the outer function returns. Use closures to create independent counters or to keep implementation details private behind a function."},
+    {"number": 2, "level": "Advanced", "overview": "JavaScript runs the current synchronous code before running queued callbacks. When the stack is empty after a task, queued microtasks such as promise callbacks run before the event loop chooses its next task. This explains why a promise callback can run before a zero-delay timer."},
+    {"number": 3, "level": "Advanced", "overview": "An async iterator can provide items over time. Use for await...of to process each item as it becomes available. This works well for data streams because you can handle a chunk, update the display, or stop early without first collecting every chunk."}
+  ]
+}

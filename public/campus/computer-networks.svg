@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="38" y1="12" x2="488" y2="354" gradientUnits="userSpaceOnUse"><stop stop-color="#17103D"/><stop offset=".55" stop-color="#30206C"/><stop offset="1" stop-color="#171044"/></linearGradient>
+    <linearGradient id="line" x1="112" y1="102" x2="441" y2="278" gradientUnits="userSpaceOnUse"><stop stop-color="#75E9FF"/><stop offset=".52" stop-color="#A66CFF"/><stop offset="1" stop-color="#F58BDC"/></linearGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FBF5FF"/><stop offset="1" stop-color="#B68AFF"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="540" height="360" rx="22" fill="url(#bg)"/>
+  <circle cx="272" cy="184" r="130" fill="#7650D8" fill-opacity=".11"/>
+  <g stroke="url(#line)" stroke-width="5" stroke-linecap="round" filter="url(#glow)" opacity=".95">
+    <path d="M112 111 253 181 417 92M112 111l24 151 117-81m0 0 45 144 119-82m-164-62 164-82 0 144m-164-62 164 82"/>
+  </g>
+  <g fill="url(#node)" stroke="#E6D7FF" stroke-width="3" filter="url(#glow)">
+    <circle cx="112" cy="111" r="22"/><circle cx="417" cy="92" r="22"/>
+    <circle cx="253" cy="181" r="31"/><circle cx="136" cy="262" r="22"/>
+    <circle cx="298" cy="325" r="22"/><circle cx="417" cy="243" r="22"/>
+  </g>
+  <g fill="#30206C" opacity=".94">
+    <circle cx="112" cy="111" r="7"/><circle cx="417" cy="92" r="7"/>
+    <circle cx="253" cy="181" r="11"/><circle cx="136" cy="262" r="7"/>
+    <circle cx="298" cy="325" r="7"/><circle cx="417" cy="243" r="7"/>
+  </g>
+  <g fill="#C8F7FF" opacity=".9"><circle cx="75" cy="63" r="3"/><circle cx="469" cy="164" r="4"/><circle cx="365" cy="48" r="3"/><circle cx="194" cy="308" r="3"/></g>
+</svg>

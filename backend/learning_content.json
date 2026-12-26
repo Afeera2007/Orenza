@@ -1,0 +1,654 @@
+{
+  "courses": [
+    {
+      "id": "python",
+      "icon": "♧",
+      "title": "Python Programming",
+      "description": "Learn the basics to advanced concepts of Python.",
+      "color": "#4ed5aa",
+      "question": "Which Python value is a boolean?",
+      "options": [
+        "\"Hello\"",
+        "True",
+        "42"
+      ],
+      "answer": 1,
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Generators and lazy iteration",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What is a generator?",
+              "answer": "A generator is an iterator that produces values lazily, one at a time."
+            },
+            {
+              "marks": 2,
+              "question": "What happens after a generator is exhausted?",
+              "answer": "It produces no more values. Create a new generator to repeat the work."
+            },
+            {
+              "marks": 5,
+              "question": "Compare a generator expression and a list comprehension for adding numbers from a file.",
+              "answer": "A list comprehension converts every line and stores all the values before summing. A generator expression converts lines as sum requests them, using less memory. A list is useful if you need indexing or repeated passes. An exhausted generator needs to be recreated."
+            },
+            {
+              "marks": 5,
+              "question": "When would you pick a list over a generator?",
+              "answer": "Use a list if the result fits in memory and you need indexing, sorting, or repeated iteration. Use a generator for a single sequential pass, especially with a large input."
+            },
+            {
+              "marks": 10,
+              "question": "Write a program that sums integer scores from a file, skips blank lines, and explain its memory use.",
+              "answer": "The loop consumes the file one line at a time. The program holds the current line and running total in memory. The with block closes the file. A malformed nonblank line raises ValueError, so validate or report it if the input is untrusted.",
+              "example": "with open(\"scores.txt\", encoding=\"utf-8\") as file:\n    scores = (int(line) for line in file if line.strip())\n    print(sum(scores))"
+            },
+            {
+              "marks": 10,
+              "question": "Design a generator pipeline that returns the first five passing scores from a large input.",
+              "answer": "Convert each nonblank line to an integer, filter scores of at least 50, and use itertools.islice to take five passing scores. Keep the file open until the slice is consumed. Stop as soon as five scores qualify. If fewer qualify, return only those found."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Context managers and cleanup",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "When does a context manager run its cleanup?",
+              "answer": "It runs cleanup when execution exits the with block, including when an exception is raised inside it."
+            },
+            {
+              "marks": 2,
+              "question": "Which Python statement enters and exits a context manager?",
+              "answer": "The with statement."
+            },
+            {
+              "marks": 5,
+              "question": "Explain how yield and finally work together in a generator-based context manager.",
+              "answer": "The code before yield runs on entry. yield pauses the manager while the with block runs. When the block exits, execution resumes. finally performs cleanup on both normal and exceptional exits."
+            },
+            {
+              "marks": 5,
+              "question": "How is with different from calling close at the end of a function?",
+              "answer": "An explicit close at the end can be skipped by an exception or early return. A context manager runs its exit logic when the with block is left."
+            },
+            {
+              "marks": 10,
+              "question": "Implement a context manager that measures how long any block takes and explain how it handles an exception.",
+              "answer": "Record the start time before yield and print elapsed time in finally. An exception in the block still triggers finally and then propagates to the caller because the manager does not suppress it. Use perf_counter for elapsed time.",
+              "example": "from contextlib import contextmanager\nfrom time import perf_counter\n\n@contextmanager\ndef measure():\n    start = perf_counter()\n    try:\n        yield\n    finally:\n        print(f\"Elapsed: {perf_counter() - start:.3f}s\")"
+            },
+            {
+              "marks": 10,
+              "question": "Design a context manager that temporarily changes a dictionary setting and restores its previous state.",
+              "answer": "Before yield, check whether the key exists and save its old value if it does. Set the temporary value. In finally, restore the old value for an existing key or remove the temporary key if it was originally absent. This also restores the setting if the caller raises an exception."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Concurrency with asyncio",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What does await do in a coroutine?",
+              "answer": "It waits for an awaitable and lets the event loop run other tasks if that operation suspends."
+            },
+            {
+              "marks": 2,
+              "question": "Does calling an async function immediately run its body?",
+              "answer": "No. It creates a coroutine object. Await it or schedule it as a task to run it."
+            },
+            {
+              "marks": 5,
+              "question": "How does asyncio.gather differ from awaiting each of two I/O operations in sequence?",
+              "answer": "Sequential awaits finish the first operation before starting the second. gather schedules both coroutines and lets their waiting periods overlap. It returns results in the same order as its inputs."
+            },
+            {
+              "marks": 5,
+              "question": "Why should an asyncio program avoid time.sleep inside a coroutine?",
+              "answer": "time.sleep blocks the thread running the event loop. await asyncio.sleep suspends the coroutine and lets other tasks run during the wait."
+            },
+            {
+              "marks": 10,
+              "question": "Write an asyncio program that starts two independent study-data requests and explain when concurrency helps.",
+              "answer": "The following example simulates two requests with sleep. Both wait concurrently, so the total wait is about one second instead of two. A long CPU-bound calculation would still block the event loop and should run elsewhere.",
+              "example": "import asyncio\n\nasync def prepare(label):\n    await asyncio.sleep(1)\n    return label\n\nasync def main():\n    print(await asyncio.gather(prepare(\"notes\"), prepare(\"quiz\")))\n\nasyncio.run(main())"
+            },
+            {
+              "marks": 10,
+              "question": "Design a dashboard loader that can still display courses if the optional quiz summary times out.",
+              "answer": "Run the unrelated I/O tasks concurrently. Apply a timeout to the optional quiz request and handle its timeout separately, returning a clear unavailable status. Still await and display the courses. Handle a failure of the required courses separately and clean up unused tasks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "icon": "◎",
+      "title": "Web Development",
+      "description": "Build modern websites using HTML, CSS and JavaScript.",
+      "color": "#60baf6",
+      "question": "Which language controls the appearance of a webpage?",
+      "options": [
+        "HTML",
+        "CSS",
+        "SQL"
+      ],
+      "answer": 1,
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Container queries",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What does a CSS container query measure?",
+              "answer": "It evaluates a condition against an eligible container, such as its inline width."
+            },
+            {
+              "marks": 2,
+              "question": "Which CSS declaration makes a wrapper eligible for width-based container queries?",
+              "answer": "Use container-type: inline-size on the wrapper."
+            },
+            {
+              "marks": 5,
+              "question": "When should a reusable card use a container query instead of a media query?",
+              "answer": "Use a container query when the card may appear in spaces of different widths on the same page. A media query measures the viewport and cannot directly distinguish a narrow sidebar from a wide content area."
+            },
+            {
+              "marks": 5,
+              "question": "Why can two cards have different layouts in the same viewport?",
+              "answer": "Each card can query the width of its own wrapper. A sidebar wrapper may be narrow while a main-column wrapper is wide, even though both share the same viewport."
+            },
+            {
+              "marks": 10,
+              "question": "Design a card that changes from one column to two when its parent is wide enough. Explain where to set containment.",
+              "answer": "Set inline-size containment on the wrapper. Make the card a one-column grid by default, then define two columns for the child card when the wrapper reaches 36rem. The same card can adapt independently in each wrapper.",
+              "example": ".card-slot { container-type: inline-size; }\n.card { display: grid; gap: 1rem; }\n\n@container (min-width: 36rem) {\n  .card { grid-template-columns: 1fr 2fr; }\n}"
+            },
+            {
+              "marks": 10,
+              "question": "Design a course tile that supports a sidebar and a wide dashboard. Explain how you would test the design.",
+              "answer": "Use a stacked default with a media thumbnail above the text. Put each tile inside an inline-size container and switch to side-by-side columns only when that container reaches a chosen width. Test a narrow and a wide wrapper side by side, including long titles and keyboard focus."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Event delegation",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What is event delegation?",
+              "answer": "It uses a listener on a parent to respond to events that bubble from its descendants."
+            },
+            {
+              "marks": 2,
+              "question": "What is the difference between event.target and event.currentTarget?",
+              "answer": "target is where the event started. currentTarget is the element whose listener is currently running."
+            },
+            {
+              "marks": 5,
+              "question": "Why is closest useful in a delegated click handler?",
+              "answer": "The click target may be an icon or text inside a button. closest finds the nearest matching button, and a containment check confirms it belongs to the intended list."
+            },
+            {
+              "marks": 5,
+              "question": "Why might a delegated click listener fail even if its selector is correct?",
+              "answer": "A nested listener might stop propagation before the event reaches the parent. It can also fail if the selector is checked only on the exact clicked element instead of its matching ancestor."
+            },
+            {
+              "marks": 10,
+              "question": "Implement event delegation for a list containing buttons added dynamically. Explain how you handle clicks on nested icons.",
+              "answer": "Listen on the list, find the nearest matching button with closest, and confirm that the list contains it. This handles nested icons and works for buttons inserted after the listener was registered.",
+              "example": "list.addEventListener(\"click\", (event) => {\n  if (!(event.target instanceof Element)) return;\n  const button = event.target.closest(\"button[data-action]\");\n  if (!button || !list.contains(button)) return;\n  runAction(button.dataset.action);\n});"
+            },
+            {
+              "marks": 10,
+              "question": "Design one handler for a list with Open and Remove buttons on every row, including new rows.",
+              "answer": "Attach one click listener to the list and find the nearest button with a data-action attribute. Verify that it belongs to the list and find its owning row. Use the row ID to identify the affected item and dispatch only supported actions. Using real buttons also keeps keyboard activation working."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Canceling stale requests",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What does AbortController do in a fetch request?",
+              "answer": "Its signal lets the caller cancel the request and stop waiting for an obsolete result."
+            },
+            {
+              "marks": 2,
+              "question": "What does the signal option passed to fetch connect the request to?",
+              "answer": "It connects the request to an AbortSignal so the associated controller can cancel it."
+            },
+            {
+              "marks": 5,
+              "question": "Explain why two successive search requests can show the wrong results without cancellation.",
+              "answer": "Network responses can arrive out of order. An older request can finish last and overwrite a newer result. Cancel the previous request and check its signal again before rendering, because cancellation can happen during processing."
+            },
+            {
+              "marks": 5,
+              "question": "Why test response.ok before parsing a fetch response?",
+              "answer": "fetch can resolve normally for HTTP errors such as 404. Checking response.ok lets the app handle that error before treating the body as valid results."
+            },
+            {
+              "marks": 10,
+              "question": "Build a search handler that handles rapid changes, HTTP errors, and cancellation.",
+              "answer": "Store the active controller, abort it before making a new fetch, and use the new signal in fetch. Encode the search term, check response.ok, and only render or display an error if the request is still active.",
+              "example": "let activeSearch;\n\nasync function search(term) {\n  activeSearch?.abort();\n  const controller = new AbortController();\n  activeSearch = controller;\n  try {\n    const response = await fetch(\"/api/search?q=\" + encodeURIComponent(term),\n      { signal: controller.signal });\n    if (!response.ok) throw new Error(\"Search failed\");\n    const results = await response.json();\n    if (!controller.signal.aborted) renderResults(results);\n  } catch (error) {\n    if (!controller.signal.aborted) showError(error.message);\n  }\n}"
+            },
+            {
+              "marks": 10,
+              "question": "Explain how a search page should handle a cleared input while a request is pending.",
+              "answer": "Abort the request and clear the results and loading state. Skip a new fetch for an empty search term. Guard rendering and error updates so responses from canceled requests cannot restore results or warnings for the old query."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "icon": "▤",
+      "title": "Database Management",
+      "description": "Learn and manage databases with SQL.",
+      "color": "#b294ef",
+      "question": "Which SQL keyword reads records from a table?",
+      "options": [
+        "DELETE",
+        "SELECT",
+        "DROP"
+      ],
+      "answer": 1,
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Window functions and ranking",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What does PARTITION BY do in a ranking window function?",
+              "answer": "It divides the rows into groups and restarts the ranking in each group."
+            },
+            {
+              "marks": 2,
+              "question": "Can a window function add a rank without hiding the original rows?",
+              "answer": "Yes. It adds a calculated value to each row in the result."
+            },
+            {
+              "marks": 5,
+              "question": "Explain how RANK and DENSE_RANK handle scores of 90, 90, and 80.",
+              "answer": "RANK returns 1, 1, 3, leaving a gap after the tie. DENSE_RANK returns 1, 1, 2. Both give equal values the same rank."
+            },
+            {
+              "marks": 5,
+              "question": "What does ROW_NUMBER return for tied scores, and how do you make it deterministic?",
+              "answer": "It still gives every row a unique sequential number. Include a stable tie-breaker such as student_id in the window ORDER BY to get a predictable order."
+            },
+            {
+              "marks": 10,
+              "question": "Write a query to rank students by score within each subject without losing individual rows. Explain how ties work.",
+              "answer": "Use DENSE_RANK with subject_id as the partition key and score descending as the window order. The window expression adds rank to every row; GROUP BY would instead collapse rows. Tied scores share a rank. Add an outer ORDER BY if the displayed row order matters.",
+              "example": "SELECT subject_id, student_id, score,\n       DENSE_RANK() OVER (\n         PARTITION BY subject_id ORDER BY score DESC\n       ) AS subject_rank\nFROM quiz_scores;"
+            },
+            {
+              "marks": 10,
+              "question": "How would you retrieve the top three distinct score levels in each subject while including students tied for third?",
+              "answer": "In a subquery or common table expression, compute DENSE_RANK partitioned by subject and ordered by score descending. Filter rank <= 3 in the outer query. DENSE_RANK gives ties the same rank and counts distinct score levels without gaps."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Composite indexes and query plans",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What is a composite index?",
+              "answer": "It is an index on two or more columns in a defined order."
+            },
+            {
+              "marks": 2,
+              "question": "What does EXPLAIN show for a SQL query?",
+              "answer": "It shows the database execution plan, including which indexes and access methods it expects to use."
+            },
+            {
+              "marks": 5,
+              "question": "Why can an index on (user_id, scheduled_date) help list one learner's tasks in date order?",
+              "answer": "The database can seek to rows matching user_id and scan that section of the index in scheduled_date order. The same index is usually less useful for a query that only filters by date because date is the second column."
+            },
+            {
+              "marks": 5,
+              "question": "Why might the database ignore a usable index for a small table?",
+              "answer": "A full scan can be cheaper than traversing the index and looking up matching rows, especially when the table is small or the query returns most rows."
+            },
+            {
+              "marks": 10,
+              "question": "Design and verify an index for fetching one learner's tasks by date. Discuss one trade-off.",
+              "answer": "Index user_id first for the equality filter and scheduled_date second for ordering. Use EXPLAIN to inspect the selected index and whether the database needs an extra sort. Indexes consume storage and add work to inserts and updates.",
+              "example": "CREATE INDEX idx_tasks_user_date\nON study_tasks (user_id, scheduled_date);\n\nEXPLAIN SELECT task_title FROM study_tasks\nWHERE user_id = 42\nORDER BY scheduled_date;"
+            },
+            {
+              "marks": 10,
+              "question": "Compare (user_id, scheduled_date) and (scheduled_date, user_id) for two planner query patterns.",
+              "answer": "For one user ordered by date, choose user_id first so the database can find that user and read their dated rows in order. For a date-range report covering all users, scheduled_date first can help limit the scan. Check both query plans and weigh the gains against the cost of maintaining two indexes."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Transactions and concurrent updates",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What is the purpose of COMMIT?",
+              "answer": "It makes the changes in the current transaction permanent."
+            },
+            {
+              "marks": 2,
+              "question": "What does ROLLBACK do?",
+              "answer": "It undoes the uncommitted changes in the current transaction."
+            },
+            {
+              "marks": 5,
+              "question": "Explain how a row lock can prevent two bookings from taking the same last seat.",
+              "answer": "A transaction can lock the workshop row while checking capacity. A second transaction touching that row waits. After the first transaction finishes, the second sees the updated capacity and must decline if no seats remain."
+            },
+            {
+              "marks": 5,
+              "question": "Why should you avoid waiting for user input while holding a database lock?",
+              "answer": "The lock can block other transactions for as long as the user takes to respond. Collect the inputs first and keep the transaction short."
+            },
+            {
+              "marks": 10,
+              "question": "Design a transaction that safely books the last available seat and explain when to roll back.",
+              "answer": "Start a transaction and lock the workshop row. Decrease capacity only when it is positive and check that one row changed. If it did, save the booking in the same transaction and commit. If there is no seat or saving the booking fails, roll back so capacity and bookings stay consistent.",
+              "example": "START TRANSACTION;\nSELECT seats_left FROM workshops WHERE id = 7 FOR UPDATE;\nUPDATE workshops SET seats_left = seats_left - 1\nWHERE id = 7 AND seats_left > 0;\n-- If one row changed, INSERT the booking and then COMMIT.\n-- Otherwise, or if INSERT fails, ROLLBACK."
+            },
+            {
+              "marks": 10,
+              "question": "Design a safe transfer of study credits from one account to another.",
+              "answer": "Start a transaction and lock both balances in a consistent order to reduce deadlock risk. Check that the amount is positive and the sender has enough credits. Debit the sender and credit the receiver in one transaction. Commit only after both writes succeed, and roll back if any check or write fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "icon": "JS",
+      "title": "JavaScript Basics",
+      "description": "Understand the fundamentals of JavaScript.",
+      "color": "#f6d885",
+      "question": "What is the index of the first item in a JavaScript array?",
+      "options": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "answer": 0,
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Closures and private state",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What is a closure?",
+              "answer": "A closure is a function together with access to the variables in its surrounding lexical scope."
+            },
+            {
+              "marks": 2,
+              "question": "Can a closure still read a local variable after the outer function returns?",
+              "answer": "Yes, while a function that closes over that variable is still reachable."
+            },
+            {
+              "marks": 5,
+              "question": "Why do two counters created by makeCounter have separate values?",
+              "answer": "Each invocation creates a new count binding. Each returned function closes over the binding for its own invocation. Calling the first counter only changes the first binding."
+            },
+            {
+              "marks": 5,
+              "question": "Why do callbacks created in a loop with let see different values?",
+              "answer": "let creates a separate binding for each loop iteration. Each callback closes over the binding from the iteration that created it."
+            },
+            {
+              "marks": 10,
+              "question": "Implement a counter factory with private state and explain the output from two independent counters.",
+              "answer": "Declare count inside the factory and return a function that increments it. Each returned function retains its own count. The first two calls on one counter return 1 then 2; the first call on a second counter returns 1.",
+              "example": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\n\nconst first = makeCounter();\nconst second = makeCounter();\nconsole.log(first(), first(), second()); // 1, 2, 1"
+            },
+            {
+              "marks": 10,
+              "question": "Design a score tracker with addPoints and getScore methods while keeping the score private.",
+              "answer": "Create a factory with a local score initialized to zero. Return an object with two methods that close over it. Have addPoints validate and increase the total and getScore return the current value. Another factory call creates an independent score."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "The event loop and microtasks",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "Which runs first after synchronous code finishes, a pending promise microtask or a timer task?",
+              "answer": "The promise microtask runs before the next timer task."
+            },
+            {
+              "marks": 2,
+              "question": "Does a timer callback interrupt synchronous JavaScript?",
+              "answer": "No. It runs in a later task after the current synchronous work has finished."
+            },
+            {
+              "marks": 5,
+              "question": "Predict the output of a script that logs start, schedules a zero-delay timer and a resolved promise, then logs end.",
+              "answer": "It prints start, end, the promise message, then the timer message. The synchronous logs run first, then the microtask queue drains, then the next task runs."
+            },
+            {
+              "marks": 5,
+              "question": "What is the risk of repeatedly scheduling another microtask from inside a microtask?",
+              "answer": "The queue may never fully drain. That can delay timer callbacks, rendering, and other tasks."
+            },
+            {
+              "marks": 10,
+              "question": "Write a short program that demonstrates synchronous code, a promise microtask, and a timer. Explain why a zero-delay timer still runs last.",
+              "answer": "The timer queues work for a later task and cannot interrupt synchronous code. After the current code finishes, the runtime processes pending microtasks before taking the next task.",
+              "example": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"end\");\n// start, end, promise, timer"
+            },
+            {
+              "marks": 10,
+              "question": "Explain why a long synchronous calculation can freeze a page even after a timer and a promise have been scheduled.",
+              "answer": "The calculation occupies the main thread and neither callback can interrupt it. The microtask runs after the synchronous code yields, followed by a later timer task. Move CPU work to a worker or split it into chunks that yield between tasks so rendering and input can continue."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Async iterators and streams",
+          "questions": [
+            {
+              "marks": 2,
+              "question": "What does for await...of do?",
+              "answer": "It consumes iterable values in order, waiting for each next value when needed."
+            },
+            {
+              "marks": 2,
+              "question": "When does a for-await-of loop end normally?",
+              "answer": "It ends when the iterator reports that no more values remain."
+            },
+            {
+              "marks": 5,
+              "question": "Why is a stream useful for processing large inputs, and what should you know about chunks?",
+              "answer": "Streaming lets the program process part of the input before all data arrives, reducing memory use. Chunk boundaries are transport details. If you need whole records, buffer partial records across chunks."
+            },
+            {
+              "marks": 5,
+              "question": "Why might one streamed chunk contain only part of a text line?",
+              "answer": "Chunks reflect how data is delivered, so a chunk can end anywhere. A line parser retains partial text and combines it with the next chunk."
+            },
+            {
+              "marks": 10,
+              "question": "Write an async function that totals the bytes from a stream without collecting all chunks. Explain its memory behavior.",
+              "answer": "Iterate with for await...of and add the byteLength of each chunk to a running total. It does not store the full input. With a streaming source, the function needs only the current chunk and the total, in addition to the source's own buffering.",
+              "example": "async function countBytes(stream) {\n  let total = 0;\n  for await (const chunk of stream) {\n    total += chunk.byteLength;\n  }\n  return total;\n}"
+            },
+            {
+              "marks": 10,
+              "question": "Design a streaming parser that counts lines in a UTF-8 file.",
+              "answer": "Use a streaming UTF-8 decoder so split characters are handled correctly. Append decoded text to any leftover fragment, count complete lines, and retain the trailing partial line. Flush the decoder at the end and count a final nonempty line without a newline."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "topics": {
+      "discrete": [
+        "Propositional logic and truth tables",
+        "Sets, relations and functions",
+        "Counting principles and recurrences",
+        "Graphs and trees"
+      ],
+      "problem-solving": [
+        "Algorithms and flowcharts",
+        "Control structures and pseudocode",
+        "Searching and sorting techniques",
+        "Modular design and recursion"
+      ],
+      "architecture": [
+        "Number systems and data representation",
+        "Logic gates and combinational circuits",
+        "CPU organisation and the instruction cycle",
+        "Memory hierarchy and cache"
+      ],
+      "data-structures": [
+        "Arrays and linked lists",
+        "Stacks and queues",
+        "Trees and traversal",
+        "Sorting and complexity"
+      ],
+      "java": [
+        "Classes and objects",
+        "Inheritance and interfaces",
+        "Exception handling",
+        "Collections and generics"
+      ],
+      "operating-system": [
+        "Processes and threads",
+        "CPU scheduling",
+        "Memory management",
+        "Deadlocks"
+      ],
+      "database": [
+        "Keys and relational tables",
+        "SQL joins and queries",
+        "Normalization",
+        "Transactions and ACID properties"
+      ],
+      "python": [
+        "Data types, operators and control flow",
+        "Functions and modules",
+        "Object-oriented programming in Python",
+        "File handling and exceptions"
+      ],
+      "networks": [
+        "OSI and TCP/IP models",
+        "TCP and UDP",
+        "IP addressing and subnetting",
+        "Routing and network security"
+      ],
+      "cyber-security": [
+        "The CIA triad and security threats",
+        "Malware and common attacks",
+        "Authentication and access control",
+        "Firewalls and intrusion detection"
+      ],
+      "ai": [
+        "Intelligent agents and environments",
+        "Search strategies",
+        "Knowledge representation and logic",
+        "Reasoning under uncertainty"
+      ],
+      "algorithms": [
+        "Asymptotic analysis",
+        "Divide and conquer",
+        "Greedy method and dynamic programming",
+        "Graph algorithms"
+      ],
+      "internet-technologies": [
+        "Internet architecture and DNS",
+        "HTTP and web servers",
+        "Client-side and server-side scripting",
+        "Web security and HTTPS"
+      ],
+      "ethical-hacking": [
+        "Phases of ethical hacking",
+        "Reconnaissance and scanning",
+        "Web application vulnerabilities",
+        "Reporting and remediation"
+      ],
+      "web": [
+        "HTML structure and forms",
+        "CSS layout and responsive design",
+        "JavaScript and the DOM",
+        "Fetching data with web APIs"
+      ],
+      "data-analytics": [
+        "Data collection and cleaning",
+        "Descriptive statistics",
+        "Data visualisation",
+        "Regression and hypothesis testing"
+      ],
+      "software-engineering": [
+        "Software process models",
+        "Requirements engineering",
+        "Software design and UML",
+        "Software testing"
+      ],
+      "cryptography": [
+        "Classical and symmetric ciphers",
+        "Public key cryptography and RSA",
+        "Hash functions and digital signatures",
+        "Network security protocols"
+      ],
+      "quantitative": [
+        "Central tendency and dispersion",
+        "Probability and distributions",
+        "Linear programming",
+        "Correlation and regression"
+      ],
+      "machine-learning": [
+        "Supervised and unsupervised learning",
+        "Regression and classification models",
+        "Model evaluation and overfitting",
+        "Clustering and dimensionality reduction"
+      ],
+      "cloud": [
+        "Cloud service and deployment models",
+        "Virtualisation and containers",
+        "Scalability and load balancing",
+        "Cloud security"
+      ],
+      "data-mining": [
+        "Data preprocessing",
+        "Data warehousing and OLAP",
+        "Association rule mining",
+        "Classification and clustering"
+      ],
+      "theory": [
+        "Finite automata",
+        "Regular expressions and languages",
+        "Context-free grammars and pushdown automata",
+        "Turing machines and decidability"
+      ]
+    }
+  }
+}
