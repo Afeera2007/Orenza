@@ -55,3 +55,16 @@ npm.cmd run build
 ```
 
 Use the equivalent virtual environment Python path on another computer. For a live MySQL check, run `.runtime/python/python.exe -B backend/mysql_auth_check.py`. It creates and removes uniquely named temporary accounts and checks that the original user count is unchanged. The browser tests, `server/workspace-browser-test.cjs` and `server/explore-browser-test.cjs`, create fictional learners and should target a disposable database. See the guide for details.
+
+---
+
+## Key Features
+
+- **Dashboard:** Displays student activities and learning information.
+- **My Learning:** Provides subject-wise learning from beginner to advanced.
+- **Study Planner:** Helps organize study schedules and tasks.
+- **Exam Preparation:** Provides important questions and model papers.
+- **Group Studies:** Supports collaborative learning.
+- **AI Tutor:** Provides AI-powered learning assistance.
+- **Progress & Analytics:** Tracks student learning progress.
+- **Omni Mode:** Provides interactive diagrams and algorithm simulations to simplify complex concepts.
